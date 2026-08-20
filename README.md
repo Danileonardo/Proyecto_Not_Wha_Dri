@@ -1,297 +1,400 @@
-Proyecto Notion + Google Drive + WhatsApp
+# Proyecto Notion + Google Drive + WhatsApp
 
-Aplicación web desarrollada con Next.js y TypeScript para centralizar y automatizar un flujo de mensajería utilizando:
+Aplicación web desarrollada con **Next.js, React y TypeScript** para centralizar y automatizar el envío de mensajes mediante integraciones con:
 
-Notion como fuente de registros y estados.
-Google Drive para localizar documentos asociados.
-WhatsApp Cloud API para el envío de mensajes.
-Next.js como frontend y backend de la aplicación.
+- **Notion** para gestionar registros, estados y datos de envío.
+- **Google Drive** para localizar documentos asociados.
+- **WhatsApp Cloud API** para enviar mensajes.
+- **Next.js** como frontend y backend de la aplicación.
 
-El proyecto se encuentra actualmente en desarrollo y está pensado inicialmente para ejecutarse de forma local.
+> El proyecto se encuentra actualmente en desarrollo y está pensado inicialmente para ejecutarse de forma local.
 
-Objetivo del proyecto
+---
 
-El objetivo final es automatizar un flujo similar al siguiente:
+## Objetivo
 
+El objetivo del proyecto es automatizar un flujo como el siguiente:
+
+```text
 Notion
   ↓
 Registro con estado "Listo para enviar"
   ↓
 Aplicación Next.js
   ↓
-Validación de datos
+Validación del registro
   ↓
 Google Drive
   ↓
-Localización del documento asociado
+Búsqueda del documento asociado
   ↓
 WhatsApp Cloud API
   ↓
 Envío del mensaje
   ↓
 Actualización del resultado en Notion
+```
 
-Actualmente las tres integraciones principales ya pueden conectarse de forma independiente.
+Actualmente las tres integraciones principales ya pueden conectarse y probarse de manera independiente.
 
-Estado actual
-Notion
+---
 
-Implementado:
+## Estado actual del proyecto
 
-Conexión mediante la API oficial de Notion.
-Lectura de una fuente de datos.
-Lectura de registros.
-Visualización de registros en el panel principal.
-Consulta de registros cuyo estado sea Listo para enviar.
+### Notion
 
-La base utilizada actualmente contiene propiedades como:
+Actualmente está implementado:
 
-Cliente
-Teléfono
-Estado
-Mensaje
-Archivo drive
-Fecha de Envío
-Resultado
-Google Drive
+- Conexión mediante la API oficial de Notion.
+- Lectura de una fuente de datos.
+- Obtención de registros.
+- Visualización de registros en el panel principal.
+- Consulta de registros según su estado.
+- Detección de registros con estado `Listo para enviar`.
 
-Implementado:
+La tabla utilizada actualmente contiene propiedades como:
 
-Autenticación OAuth 2.0.
-Almacenamiento local de tokens OAuth.
-Verificación del estado de conexión.
-Lectura de archivos de Google Drive.
-Obtención de metadatos de archivos.
-Localización de archivos mediante enlaces almacenados en Notion.
+- `Cliente`
+- `Teléfono`
+- `Estado`
+- `Mensaje`
+- `Archivo drive`
+- `Fecha de Envío`
+- `Resultado`
 
-La aplicación solicita actualmente acceso de solo lectura a Google Drive.
+---
 
-WhatsApp
+### Google Drive
 
-Implementado:
+Actualmente está implementado:
 
-Conexión con WhatsApp Cloud API de Meta.
-Verificación de credenciales.
-Detección del estado de conexión desde el panel.
-Número de prueba de Meta.
-Envío exitoso de un mensaje de prueba mediante la plantilla hello_world.
+- Autenticación mediante OAuth 2.0.
+- Almacenamiento local de tokens OAuth.
+- Verificación del estado de conexión.
+- Lectura de archivos de Google Drive.
+- Obtención de metadatos de archivos.
+- Localización de archivos mediante enlaces almacenados en Notion.
 
-Actualmente se utilizan credenciales de desarrollo/prueba.
+Actualmente la aplicación solicita acceso de **solo lectura** a Google Drive.
 
-El token entregado inicialmente por Meta puede ser temporal y debe reemplazarse cuando corresponda por una configuración adecuada para uso prolongado.
+---
 
-Tecnologías
-Next.js
-React
-TypeScript
-Node.js
-Tailwind CSS
-Notion API
-Google Drive API
-Google OAuth 2.0
-WhatsApp Cloud API
-Git
-Requisitos
+### WhatsApp
+
+Actualmente está implementado:
+
+- Conexión con **WhatsApp Cloud API de Meta**.
+- Verificación del estado de la conexión.
+- Uso del número de prueba proporcionado por Meta.
+- Configuración de destinatario de prueba.
+- Envío exitoso de mensajes mediante la API.
+- Envío de la plantilla de prueba `hello_world`.
+
+Actualmente se utilizan credenciales de desarrollo.
+
+> El token entregado inicialmente por Meta puede ser temporal y debe ser reemplazado posteriormente por una configuración adecuada para uso prolongado.
+
+---
+
+## Tecnologías utilizadas
+
+- Next.js
+- React
+- TypeScript
+- Node.js
+- Tailwind CSS
+- Notion API
+- Google Drive API
+- Google OAuth 2.0
+- WhatsApp Cloud API
+- Git
+- GitHub
+
+---
+
+## Requisitos
 
 Antes de ejecutar el proyecto necesitas tener instalado:
 
-Node.js
-npm
-Git
+- Node.js
+- npm
+- Git
 
-Para comprobarlo:
+Puedes comprobar las versiones con:
 
+```bash
 node --version
 npm --version
 git --version
+```
 
-En algunos equipos Windows con PowerShell, npm.ps1 puede estar restringido por la política de ejecución. En ese caso se puede utilizar:
+### Nota para PowerShell
 
+En algunos equipos Windows, PowerShell puede bloquear la ejecución de `npm.ps1`.
+
+En ese caso se puede utilizar:
+
+```bash
 npm.cmd
-Instalación
+```
+
+en lugar de:
+
+```bash
+npm
+```
+
+---
+
+## Instalación
 
 Clona el repositorio:
 
+```bash
 git clone https://github.com/Danileonardo/Proyecto_Not_Wha_Dri.git
+```
 
 Entra en la carpeta:
 
+```bash
 cd Proyecto_Not_Wha_Dri
+```
 
 Instala las dependencias:
 
+```bash
 npm install
+```
 
 En PowerShell también puedes utilizar:
 
+```bash
 npm.cmd install
-Variables de entorno
+```
 
-Las credenciales NO deben almacenarse directamente en el código ni subirse a GitHub.
+---
 
-Crea en la raíz del proyecto:
+## Variables de entorno
 
+Las credenciales utilizadas por la aplicación **no deben escribirse directamente en el código ni subirse a GitHub**.
+
+El repositorio contiene un archivo:
+
+```text
+.env.example
+```
+
+Utilízalo como referencia para crear:
+
+```text
 .env.local
+```
 
-La estructura utilizada actualmente es:
+Ejemplo:
 
-# ------------------------------
-# NOTION
-# ------------------------------
-
+```env
 NOTION_TOKEN=
 NOTION_DATA_SOURCE_ID=
-
-# ------------------------------
-# GOOGLE
-# ------------------------------
 
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 GOOGLE_REDIRECT_URI=http://localhost:3000/api/google/callback
-
-# ------------------------------
-# WHATSAPP
-# ------------------------------
 
 WHATSAPP_ACCESS_TOKEN=
 WHATSAPP_PHONE_NUMBER_ID=
 WHATSAPP_GRAPH_VERSION=
 WHATSAPP_BUSINESS_ACCOUNT_ID=
 WHATSAPP_TEST_RECIPIENT=
+```
 
-Nunca coloques valores reales en documentación pública.
+Completa `.env.local` con tus credenciales reales.
 
-Seguridad
+**Nunca coloques credenciales reales en `.env.example`.**
 
-Los secretos utilizados por la aplicación deben permanecer fuera del repositorio.
+---
 
+## Seguridad
+
+### Variables de entorno
+
+El archivo:
+
+```text
 .env.local
+```
 
-Contiene credenciales como:
+contiene información sensible como:
 
-NOTION_TOKEN
-GOOGLE_CLIENT_SECRET
-WHATSAPP_ACCESS_TOKEN
+- Token de Notion.
+- Client Secret de Google.
+- Access Token de WhatsApp.
+- Identificadores utilizados por las APIs.
 
-Este archivo debe estar ignorado por Git.
+Este archivo debe permanecer fuera de Git.
 
-Tokens de Google
+### Tokens OAuth de Google
 
-Los tokens OAuth de Google se almacenan localmente en:
+Los tokens obtenidos después de autorizar Google Drive se almacenan localmente en:
 
+```text
 .secrets/google-tokens.json
+```
 
 La carpeta:
 
+```text
 .secrets/
+```
 
-también debe estar incluida en .gitignore.
+también debe permanecer fuera del repositorio.
 
-.gitignore
+### Comprobar secretos antes de hacer push
 
-Como mínimo, debe proteger:
+Puedes comprobar que Git esté ignorando los archivos sensibles con:
 
-# Variables de entorno
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Credenciales OAuth locales
-.secrets/
-
-Antes de subir cambios a GitHub se puede comprobar que los secretos no estén siendo rastreados mediante:
-
+```bash
 git check-ignore -v .env.local
 git check-ignore -v .secrets/google-tokens.json
+```
 
-Y:
+También puedes verificar que no estén siendo rastreados:
 
+```bash
 git ls-files .env.local .secrets/google-tokens.json
+```
 
-El último comando no debería devolver ningún archivo.
+Este último comando no debería mostrar ningún resultado.
 
-Ejecutar el proyecto
+---
 
-Inicia el servidor de desarrollo:
+## Ejecutar el proyecto
 
+Inicia el servidor de desarrollo con:
+
+```bash
 npm run dev
+```
 
-En PowerShell:
+En PowerShell puedes utilizar:
 
+```bash
 npm.cmd run dev
+```
 
 Después abre:
 
+```text
 http://localhost:3000
-Panel principal
+```
 
-El panel muestra actualmente el estado de las tres integraciones:
+---
 
-Notion        Conectado / No conectado
-Google Drive  Conectado / No conectado
-WhatsApp      Conectado / No conectado
+## Panel principal
+
+El panel comprueba actualmente el estado de las tres integraciones:
+
+```text
+Notion        → Conectado / No conectado
+Google Drive  → Conectado / No conectado
+WhatsApp      → Conectado / No conectado
+```
 
 También muestra los registros obtenidos desde Notion.
 
-Endpoints actuales
-Estado general
+---
+
+## Endpoints disponibles
+
+### Estado general
+
+```http
 GET /api/health
+```
 
 Comprueba que el backend de Next.js esté funcionando.
 
-Notion
+### Notion
+
+```http
 GET /api/notion/test
+```
 
-Comprueba la conexión y obtiene registros desde Notion.
+Comprueba la conexión con Notion y obtiene registros.
 
-Google OAuth
+### Google OAuth
 
 Iniciar autorización:
 
+```http
 GET /api/google/auth
+```
 
-Callback:
+Callback de OAuth:
 
+```http
 GET /api/google/callback
-Estado de Google Drive
+```
+
+### Estado de Google Drive
+
+```http
 GET /api/google/status
+```
 
 Comprueba si Google Drive está correctamente conectado.
 
-Archivos de Google Drive
+### Archivos de Google Drive
+
+```http
 GET /api/google/files
+```
 
-Lista archivos accesibles desde la cuenta autorizada.
+Obtiene archivos accesibles desde la cuenta de Google autorizada.
 
-Vista previa de automatización
+### Vista previa de automatización
+
+```http
 GET /api/automation/preview
+```
 
-Busca registros de Notion con estado:
+Busca registros de Notion cuyo estado sea:
 
+```text
 Listo para enviar
+```
 
-y comprueba si el archivo asociado puede encontrarse en Google Drive.
+y comprueba que el documento indicado pueda localizarse correctamente en Google Drive.
 
-Este endpoint todavía funciona como vista previa y no representa por sí solo el flujo automático final.
+Este endpoint funciona actualmente como **vista previa** y todavía no ejecuta automáticamente todo el proceso final.
 
-Estado de WhatsApp
+### Estado de WhatsApp
+
+```http
 GET /api/whatsapp/status
+```
 
 Comprueba si las credenciales de WhatsApp Cloud API son válidas.
 
-Mensaje de prueba
+### Enviar mensaje de prueba
+
+```http
 POST /api/whatsapp/send-test
+```
 
-Envía un mensaje de prueba utilizando la configuración de WhatsApp Cloud API.
+Permite probar un envío mediante WhatsApp Cloud API.
 
-Puede probarse desde PowerShell mediante:
+Desde PowerShell:
 
+```powershell
 Invoke-RestMethod -Method POST -Uri "http://localhost:3000/api/whatsapp/send-test"
-Estructura principal
-automatization-whatsapp/
+```
+
+---
+
+## Estructura principal
+
+```text
+Proyecto_Not_Wha_Dri/
 │
 ├── app/
 │   ├── api/
@@ -308,82 +411,89 @@ automatization-whatsapp/
 │
 ├── public/
 │
-├── .secrets/
-│   └── google-tokens.json
-│
-├── .env.local
+├── .env.example
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
 └── README.md
+```
 
-.env.local y .secrets/ son archivos locales y no deben aparecer en GitHub.
+Los siguientes elementos pueden existir localmente, pero **no deben aparecer en GitHub**:
 
-Flujo que se implementará
+```text
+.env.local
+.secrets/
+```
 
-La siguiente etapa del proyecto busca convertir las integraciones individuales en una automatización completa:
+---
+
+## Flujo final planificado
+
+La siguiente etapa consiste en unir las tres integraciones en un único proceso:
 
 1. Leer registros desde Notion.
-
-2. Detectar registros con:
-   Estado = "Listo para enviar"
-
+2. Detectar registros con `Estado = "Listo para enviar"`.
 3. Validar:
-   - Cliente
-   - Teléfono
-   - Mensaje
-   - Archivo asociado
-
+   - Cliente.
+   - Teléfono.
+   - Mensaje.
+   - Documento asociado.
 4. Localizar el documento en Google Drive.
+5. Preparar el mensaje.
+6. Solicitar inicialmente una confirmación manual.
+7. Enviar mediante WhatsApp Cloud API.
+8. Registrar el resultado del envío.
+9. Actualizar Notion con:
+   - `Enviado`
+   - `Error`
 
-5. Preparar el envío.
+---
 
-6. Permitir inicialmente una confirmación manual.
+## Próximas mejoras
 
-7. Enviar el mensaje mediante WhatsApp Cloud API.
+- Integrar completamente Notion → Google Drive → WhatsApp.
+- Actualizar automáticamente los registros de Notion después del envío.
+- Registrar errores.
+- Evitar mensajes duplicados.
+- Implementar confirmación manual antes del envío.
+- Permitir documentos adjuntos.
+- Implementar webhooks de WhatsApp.
+- Registrar estados como enviado, entregado y leído.
+- Reemplazar tokens temporales de Meta.
+- Mejorar la gestión de tokens OAuth de Google.
+- Añadir autenticación al panel.
+- Preparar el proyecto para despliegue fuera de `localhost`.
 
-8. Registrar el resultado.
+---
 
-9. Actualizar Notion:
-
-   Enviado
-   o
-   Error
-Pendiente
-
-Entre las siguientes mejoras se encuentran:
-
-Integrar completamente Notion → Drive → WhatsApp.
-Actualizar automáticamente el estado del registro en Notion.
-Registrar errores de envío.
-Evitar mensajes duplicados.
-Implementar confirmación manual antes del envío.
-Manejar documentos adjuntos.
-Implementar webhooks de WhatsApp.
-Registrar estados de mensajes enviados.
-Sustituir credenciales temporales de desarrollo.
-Mejorar el manejo de sesiones/tokens de Google.
-Añadir autenticación al panel antes de cualquier despliegue público.
-Preparar el proyecto para despliegue fuera de localhost.
-Advertencia
-
-Este proyecto contiene integraciones con servicios externos.
+## Advertencia de seguridad
 
 Nunca publiques:
 
-Tokens de Notion
-Client Secret de Google
-Access Token de Google
-Refresh Token de Google
-Access Token de WhatsApp
-Credenciales de Meta
+- Tokens de Notion.
+- Client Secret de Google.
+- Access Token de Google.
+- Refresh Token de Google.
+- Access Token de WhatsApp.
+- Credenciales privadas de Meta.
+- Archivos almacenados dentro de `.secrets/`.
 
-Si una credencial es subida accidentalmente a un repositorio público, no basta con eliminar el archivo: la credencial debe considerarse comprometida y debe ser revocada y reemplazada.
+Si una credencial es subida accidentalmente a un repositorio, especialmente si es público, **no basta con borrar el archivo del último commit**.
 
-Desarrollo
+La credencial debe considerarse comprometida y debe ser:
 
-Proyecto desarrollado como aplicación de automatización e integración entre:
+1. Revocada.
+2. Regenerada.
+3. Reemplazada en la aplicación.
 
-Notion + Google Drive + WhatsApp Cloud API
+---
 
-utilizando Next.js, React, TypeScript y Node.js.
+## Desarrollo
+
+Proyecto de integración y automatización entre:
+
+**Notion + Google Drive + WhatsApp Cloud API**
+
+desarrollado utilizando:
+
+**Next.js + React + TypeScript + Node.js**
